@@ -150,8 +150,8 @@ terraform destroy      # para limpiar y evitar costes
 ## Organización y ahorro de espacio
 
 - **`_shared/gcp/`**: `providers.tf` y `variables.tf` (proyecto, región y zona) comunes a todos los proyectos de Google Cloud. Cada proyecto los enlaza con un *symlink* (`providers.tf -> ../../_shared/gcp/providers.tf`), así no se repiten y cada carpeta conserva su propio `terraform init` y estado. Si un ejercicio necesita otra zona, la define en el recurso o en un `terraform.tfvars`.
-- **Caché de providers**: `~/.terraformrc` define `plugin_cache_dir = "$HOME/.terraform.d/plugin-cache"`. El provider `google` (~125 MB) se descarga una sola vez y cada `.terraform/` solo guarda un enlace (0 B en vez de 125 MB por carpeta). En otra máquina: `mkdir -p ~/.terraform.d/plugin-cache` y crea ese `~/.terraformrc`.
-- Los `.terraform/` se pueden borrar sin miedo: `terraform init` los regenera.
+- **Un único `.terraform/` en la raíz del repo**: `source terraform-env.sh` (desde la raíz del repo, o añádelo a tu `~/.zshrc` con la ruta absoluta) define una función `terraform` que, estés en la carpeta que estés del repo, usa `TF_DATA_DIR=<raiz>/.terraform/projects/<carpeta>` y `TF_PLUGIN_CACHE_DIR=<raiz>/.terraform/plugin-cache`. Así no hay carpetas `.terraform/` repartidas por cada ejercicio y cada provider se descarga una sola vez. El estado (`terraform.tfstate`) y el backend de cada proyecto siguen siendo independientes, y se trabaja igual que antes: `cd <carpeta> && terraform init/plan/apply`. Fuera del repo la función no cambia nada.
+- Tras `source terraform-env.sh` hay que volver a ejecutar `terraform init` una vez en cada proyecto. El directorio `.terraform/` raíz se puede borrar sin miedo: `terraform init` lo regenera.
 
 ## Buenas prácticas
 
