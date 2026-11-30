@@ -2,6 +2,7 @@ variable "project_id" {
   description = "ID del proyecto GCP individual del alumno."
   type        = string
   nullable    = false
+  default     = "edem-108"
 
   validation {
     condition     = can(regex("^[a-z][a-z0-9-]{4,28}[a-z0-9]$", var.project_id))
