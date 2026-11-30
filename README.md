@@ -1,6 +1,6 @@
 # Repositorio de clases de Máster de IA, Data & Cloud @ EDEM Escuela de Empresarios
 
-Este repositorio reúne los ejercicios y apuntes de las clases del máster: Python, Git y GitHub Actions, Docker, Terraform, vibecoding con agentes de IA, SQL con PostgreSQL, APIs con FastAPI y Data Science con NumPy, pandas y visualización, además de un reto final que integra SQL, Python y Docker. No se trata de un proyecto de producción, sino de un espacio para practicar y documentar cada clase (casi todas tienen su propio `README.md`).
+Este repositorio reúne los ejercicios y apuntes de las clases del máster: Python, Git y GitHub Actions, Docker, Terraform, vibecoding con agentes de IA, almacenamiento en Google Cloud (Cloud SQL), SQL con PostgreSQL, APIs con FastAPI y Data Science con NumPy, pandas y visualización, además de un reto final que integra SQL, Python y Docker. No se trata de un proyecto de producción, sino de un espacio para practicar y documentar cada clase (casi todas tienen su propio `README.md`).
 
 ## Estructura del repositorio
 
@@ -78,13 +78,18 @@ Este repositorio reúne los ejercicios y apuntes de las clases del máster: Pyth
     - [`10-public-api`](apis/clase2/10-public-api/readme10.md): consumo de una API pública (OpenWeatherMap) con `httpx`, y claves en `.env`.
     - [`11-jwt-auth`](apis/clase2/11-jwt-auth/readme11.md): autenticación con JWT (access y refresh tokens, claims `exp`/`iss`/`aud`/`jti`, `/logout` con revocación).
 
-- `terraform/`: clases de Terraform e IaC (Pedro Nieto), con su resumen en [`terraform/README.md`](terraform/README.md). Cada carpeta con ficheros `.tf` es un proyecto de Terraform independiente; los `providers.tf` y `variables.tf` de Google Cloud están una sola vez en `terraform/_shared/gcp/` (enlazados con symlinks) y los providers se descargan una vez en una caché compartida (`~/.terraform.d/plugin-cache`) para que cada `.terraform/` no ocupe ~125 MB:
+- `terraform/`: clases de Terraform e IaC (Pedro Nieto), con su resumen en [`terraform/README.md`](terraform/README.md). Cada carpeta con ficheros `.tf` es un proyecto de Terraform independiente; los `providers.tf` y `variables.tf` de Google Cloud están una sola vez en `terraform/_shared/gcp/` (enlazados con symlinks) y, para no tener un `.terraform/` (~125 MB de provider) por ejercicio, el script [`terraform-env.sh`](terraform-env.sh) (`source terraform-env.sh`) hace que todos los proyectos del repo, incluido `almacenamiento-gcp/lab1`, usen un único `.terraform/` en la raíz con una sola copia de cada provider (el estado sigue siendo independiente por carpeta):
   - `clase1/clase1.tf`: crea un repositorio de GitHub completo con código (repositorio, ramas `main` y `develop`, colaborador, protección de ramas, secret de Actions y commit/push de un fichero generado). No declara los providers: hay que añadirlos antes de ejecutarlo.
   - `clase2/`: ejercicio local con los providers `local` y `random`: variables de distintos tipos (`string`, `number`, `bool`, `list`, `map`, `object`), `terraform.tfvars` y un nombre aleatorio con `random_pet` que se guarda en un fichero.
   - `clase2/google/`: despliega una VM `e2-micro` de Compute Engine en Google Cloud con el provider `google` (necesita credenciales de GCP).
   - `clase3/recap/`: recap en Google Cloud (necesita credenciales de GCP): dos VMs `e2-micro` (Debian y Ubuntu) cuya imagen y tamaño de disco salen de las variables `os` (mapa) y `size`, un bucket de Cloud Storage y el estado guardado en un backend remoto `gcs` (bucket `bucket-nacho-2`, que debe existir antes del `init`).
   - `clase3/ejercicio1/`: servicio de Cloud Run (`hangman`) con un `output` de la URL. `clase3/ejercicio2/`: bucket y VM alineados con el estado existente (sin reemplazos en el `plan`). `clase3/ejercicio3/`: esqueleto vacío.
   - Se trabajan: IaC frente a configuración manual, estado deseado y `terraform.tfstate`, flujo `init` → `validate` → `plan` → `apply` → `destroy`, providers, variables (incluida una `sensitive`), dependencias (implícitas y `depends_on`) y estado remoto (backend `gcs`).
+
+- `almacenamiento-gcp/`: clase de almacenamiento en Google Cloud con Cloud SQL (PostgreSQL), sobre la tienda ficticia Terra Taronja, con el resumen en [`almacenamiento-gcp/README.md`](almacenamiento-gcp/README.md):
+  - [`lab1`](almacenamiento-gcp/lab1/README.md): instancia de PostgreSQL 16 y base `terra_taronja` desplegadas con Terraform (necesita credenciales de GCP y genera coste).
+  - [`lab2`](almacenamiento-gcp/lab2/README.md): modelo relacional de cinco tablas, carga de datos, consultas y ejercicios en Cloud SQL Studio.
+  - [`lab3`](almacenamiento-gcp/lab3/README.md): transacciones (`BEGIN`/`COMMIT`/`ROLLBACK`) y concurrencia con dos sesiones `psql`; soluciones en `lab3/solucion/`.
 
 - `vibe-coding/`: curso de vibecoding de David Ortega (EDEM), con el resumen en [`vibe-coding/README.md`](vibe-coding/README.md): cómo construir software con un agente de programación (Claude Code u OpenCode). Incluye el `CLAUDE.md` con las reglas de trabajo del curso y `ejercicio-calculadora/`, una calculadora de hipoteca (sistema francés) en `index.html` con la lógica en `calc.js` y sus tests en `calc.test.js`. Se trabajan: las cuatro piezas de un buen encargo, contexto del proyecto (`CLAUDE.md` / `AGENTS.md`), modo plan, pasos pequeños con git, verificación, claves en `.env`, seguridad y publicación.
 
@@ -149,6 +154,7 @@ Este proyecto busca practicar:
 - automatización con GitHub Actions: workflows, jobs, matrices, artefactos, outputs, secretos y servicios
 - contenedores con Docker: imágenes, Dockerfile, volúmenes y Docker Compose
 - infraestructura como código con Terraform: providers, variables de distintos tipos, `tfvars`, dependencias, plan/apply, estado remoto en Google Cloud Storage y gestión de GitHub y Google Cloud como código
+- Cloud SQL en Google Cloud: desplegar PostgreSQL con Terraform, modelar tablas, y practicar transacciones y concurrencia
 - desarrollo con agentes de programación (vibecoding): planificar, trabajar en pasos pequeños, verificar con tests y revisar la seguridad
 - conexión de una aplicación Python a PostgreSQL
 - SQL en PostgreSQL: tablas, consultas, agregados, relaciones con claves foráneas, `JOIN` y subconsultas
@@ -170,6 +176,7 @@ Necesitas tener instalado:
 - Para los notebooks de `data-science/`: Jupyter (o VS Code con la extensión Jupyter) y NumPy, pandas, Matplotlib y Seaborn (`pip install numpy pandas matplotlib seaborn ipykernel`)
 - Para `apis/`: FastAPI y sus dependencias (`pip install "fastapi[standard]" bcrypt PyJWT httpx python-dotenv PyMySQL cryptography`) y, para `06b-mysql-database`, Docker
 - Para `terraform/`: [Terraform](https://developer.hashicorp.com/terraform/install) un token de GitHub (`GITHUB_TOKEN`) para `clase1` y credenciales de Google Cloud para `clase2/google` y `clase3`
+- Para `almacenamiento-gcp/`: Terraform, la CLI `gcloud` y un proyecto de GCP con Cloud SQL Admin API habilitada (lab 3: Cloud Shell con `psql`)
 - Para `vibe-coding/ejercicio-calculadora`: Node.js (para ejecutar los tests con `node --test`)
 - Un cliente de PostgreSQL para las clases de SQL: pgAdmin (de [clase-docker3](docker/clase-docker3/README.md)) o la extensión PostgreSQL de VS Code
 
@@ -251,7 +258,7 @@ python3 github-actions/escaneo_seguridad.py .github/workflows/data/ventas.json
 
 Para el desafío final hay que crear antes el secreto `DISCORD_WEBHOOK` en Settings → Secrets and variables → Actions.
 
-Para Terraform, cada clase se ejecuta desde su carpeta (detalle en [`terraform/README.md`](terraform/README.md)). La clase 1 necesita declarar antes los providers:
+Para Terraform, cada clase se ejecuta desde su carpeta (detalle en [`terraform/README.md`](terraform/README.md)). Opcionalmente, carga una vez por terminal `source terraform-env.sh` (desde la raíz del repo): así todos los proyectos (`terraform/` y `almacenamiento-gcp/lab1`) guardan sus datos de `init` y los providers en un único `.terraform/` en la raíz, en vez de uno por carpeta. Los comandos son los mismos y cada carpeta conserva su estado; la primera vez hay que repetir `terraform init` en cada proyecto. La clase 1 necesita declarar antes los providers:
 
 ```bash
 cd terraform/clase1
@@ -290,6 +297,16 @@ terraform apply
 terraform destroy
 ```
 
+Para el lab 1 de almacenamiento en GCP (el resto de labs son scripts SQL, ver [`almacenamiento-gcp/README.md`](almacenamiento-gcp/README.md)):
+
+```bash
+cd almacenamiento-gcp/lab1
+gcloud auth application-default login
+cp terraform.tfvars.example terraform.tfvars    # y pon tu project_id
+terraform init
+terraform apply
+```
+
 Para la calculadora de vibecoding, abre `vibe-coding/ejercicio-calculadora/index.html` en el navegador y lanza los tests con:
 
 ```bash
@@ -313,4 +330,4 @@ La carpeta `git/` no es un proyecto funcional complejo ni un producto final. Fue
 
 ## Estado del proyecto
 
-Proyecto de aprendizaje en curso: se va ampliando con cada clase del máster (Python, Git y GitHub Actions, Docker, Terraform, vibecoding, SQL (junto con el reto final de SQL), APIs con FastAPI y Data Science con NumPy, pandas y visualización con Matplotlib y Seaborn).
+Proyecto de aprendizaje en curso: se va ampliando con cada clase del máster (Python, Git y GitHub Actions, Docker, Terraform, vibecoding, almacenamiento en Google Cloud (Cloud SQL), SQL (junto con el reto final de SQL), APIs con FastAPI y Data Science con NumPy, pandas y visualización con Matplotlib y Seaborn).
