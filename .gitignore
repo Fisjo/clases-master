@@ -14,3 +14,7 @@ terraform.tfstate
 terraform.tfstate.backup
 *.tfstate
 *.tfstate.*
+
+# almacenamiento-gcp: CSV generados (se recrean con clase2/generar_datos.py) y planes de terraform
+almacenamiento-gcp/clase2/salida/
+*.tfplan
