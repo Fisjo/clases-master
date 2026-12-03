@@ -92,6 +92,7 @@ Este repositorio reúne los ejercicios y apuntes de las clases del máster: Pyth
   - [`clase3`](almacenamiento-gcp/clase3/README.md): **BigLake**. `lab01` tabla externa sobre un CSV, `lab02` tabla BigLake con conexión y permisos delegados, `lab03` comparación de tres proveedores (CSV, NDJSON, Parquet) y limpieza completa. Cada lab con Terraform tiene su propia carpeta `terraform/`.
 
 - [`almacenamiento-nosql/lab1`](almacenamiento-nosql/lab1/README.md): demo de **Bigtable** con Terraform (necesita credenciales de GCP y genera coste por hora). Carga un año de cotizaciones de 15 instrumentos (Mag7, europeas, ETFs, cripto y un futuro) descargadas con `yfinance`, y las consulta con Python según el diseño de la clave de fila.
+- [`almacenamiento-nosql/lab2`](almacenamiento-nosql/lab2/README.md): web estática del CV (HTML + **Tailwind CSS** compilado) publicada en un bucket de **Cloud Storage** con Terraform. Incluye el CV en PDF como descarga.
 
 - `vibe-coding/`: curso de vibecoding de David Ortega (EDEM), con el resumen en [`vibe-coding/README.md`](vibe-coding/README.md): cómo construir software con un agente de programación (Claude Code u OpenCode). Incluye el `CLAUDE.md` con las reglas de trabajo del curso y `ejercicio-calculadora/`, una calculadora de hipoteca (sistema francés) en `index.html` con la lógica en `calc.js` y sus tests en `calc.test.js`. Se trabajan: las cuatro piezas de un buen encargo, contexto del proyecto (`CLAUDE.md` / `AGENTS.md`), modo plan, pasos pequeños con git, verificación, claves en `.env`, seguridad y publicación.
 
