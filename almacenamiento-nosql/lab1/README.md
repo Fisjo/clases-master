@@ -88,4 +88,4 @@ La instancia (1 nodo SSD, sin capa gratuita) cuesta por hora mientras exista. Al
 terraform destroy      # escribe yes
 ```
 
-Si quieres repetir la carga sin recrear la instancia, vuelve a ejecutar `cargar.py`: las filas se sobrescriben con las mismas claves.
+Si repites la carga sin recrear la instancia, las filas conservan su clave, pero Bigtable no sobrescribe: guarda una nueva versión de cada celda con la hora de carga y las lecturas devuelven la más reciente. Las versiones antiguas ocupan espacio hasta que las borre la política de retención (2 años). Para empezar limpio, ejecuta `terraform destroy` y vuelve a desplegar.
