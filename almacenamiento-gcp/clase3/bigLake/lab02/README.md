@@ -19,10 +19,10 @@ Crearás la tabla BigLake con tu usuario habitual, que es **Owner** de tu proyec
    gcloud auth application-default login
    ```
 
-2. Abre PowerShell en la carpeta `SQL`, que contiene `bigLake`, y ejecuta estos comandos. Si ya existe `terraform.tfvars` en la carpeta del Lab 02, ejecuta solo la primera línea.
+2. Abre PowerShell en la raíz del repositorio y ejecuta estos comandos. Si ya existe `terraform.tfvars` en la carpeta del Lab 02, ejecuta solo la primera línea.
 
    ```powershell
-   cd bigLake/lab02/terraform
+   cd almacenamiento-gcp/clase3/bigLake/lab02/terraform
    Copy-Item terraform.tfvars.example terraform.tfvars
    ```
 

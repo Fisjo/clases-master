@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ignacio Pinazo Orihuela · Quantitative finance &amp; machine learning</title>
+  <meta name="description" content="Computer Engineering graduate (UPV) specialising in quantitative finance, machine learning and data science. Valencia, Spain.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-sans text-[17px] leading-relaxed antialiased">
+  <div class="mx-auto max-w-5xl px-6 py-14 md:grid md:grid-cols-[15rem_1fr] md:gap-16 md:py-24">
+
+    <header class="md:sticky md:top-24 md:self-start">
+      <img src="foto.jpg" width="640" height="640" alt="Portrait of Ignacio Pinazo Orihuela" class="mb-8 size-36 rounded-sm object-cover">
+      <h1 class="font-serif text-5xl leading-[1.02] font-medium tracking-tight text-balance">Ignacio Pinazo Orihuela</h1>
+      <p class="mt-4 text-muted">Quantitative finance, machine learning and data science. Valencia, Spain.</p>
+      <nav aria-label="Contact" class="mt-8 flex flex-col gap-2 font-medium">
+        <a class="text-accent underline decoration-rule hover:decoration-accent" href="mailto:ignacio.po.ipo@gmail.com">ignacio.po.ipo@gmail.com</a>
+        <a class="text-accent underline decoration-rule hover:decoration-accent" href="https://github.com/Fisjo" rel="noopener">github.com/Fisjo</a>
+        <a class="text-muted" href="tel:+34693591801">+34 693 591 801</a>
+      </nav>
+      <a href="cv.pdf" download="Ignacio_Pinazo_Orihuela_CV.pdf"
+         class="mt-10 inline-block rounded-sm bg-accent px-5 py-3 font-medium text-paper transition-colors duration-200 hover:bg-ink">
+        Download CV (PDF)
+      </a>
+    </header>
+
+    <main class="mt-16 space-y-16 md:mt-0">
+
+      <section aria-labelledby="summary">
+        <h2 id="summary" class="sr-only">Summary</h2>
+        <p class="max-w-[65ch] font-serif text-2xl leading-snug text-pretty">
+          Computer Engineering graduate (UPV) designing end-to-end research pipelines: statistical feature engineering,
+          walk-forward validation, realistic backtesting under market frictions and robustness testing.
+          Strong background in Python (pandas, NumPy, XGBoost, SHAP, Optuna).
+        </p>
+      </section>
+
+      <section aria-labelledby="projects">
+        <h2 id="projects" class="border-b border-rule pb-2 font-serif text-3xl font-medium">Projects and competitions</h2>
+        <ol class="mt-8 space-y-10">
+          <li>
+            <h3 class="text-xl font-semibold">Bachelor’s Thesis: <span class="font-serif font-normal italic">Machine Learning applied to financial markets</span></h3>
+            <p class="mt-1 max-w-[68ch]">
+              End-to-end quantitative research pipeline over 500+ US equities: vectorised feature engineering, XGBoost with
+              walk-forward validation, SHAP interpretability and backtesting with commissions and Amihud-based slippage.
+              <strong class="font-semibold">Net Sharpe of 0.81</strong> over 9 years out-of-sample, validated by bootstrap and permutation tests.
+              Final grade 9.5 / 10.
+            </p>
+            <div id="pipeline"></div>
+            <a class="mt-2 inline-block font-medium text-accent underline decoration-rule hover:decoration-accent" href="https://github.com/Fisjo/bachelor-thesis" rel="noopener">GitHub repository</a>
+          </li>
+          <li>
+            <h3 class="text-xl font-semibold">IMC Prosperity 2026: <span class="font-serif font-normal italic">international algorithmic trading competition</span></h3>
+            <p class="mt-1 max-w-[68ch]">
+              Ranked <strong class="font-semibold">349 of 18,803 teams</strong> (top 2% worldwide) and #3 in Spain. Strategies across market making,
+              options pricing, market-microstructure analysis and statistical arbitrage under real-time constraints.
+            </p>
+            <div id="rank"></div>
+            <a class="mt-2 inline-block font-medium text-accent underline decoration-rule hover:decoration-accent" href="https://github.com/Fisjo/imc-prosperity-4" rel="noopener">GitHub repository</a>
+          </li>
+          <li>
+            <h3 class="text-xl font-semibold">Multi-Asset Momentum Strategy Backtest</h3>
+            <p class="mt-1 max-w-[68ch]">
+              Backtesting environment for a cross-sectional momentum strategy (long-only and market-neutral): monthly rebalancing,
+              rolling-window return ranking, transaction-cost modelling and performance attribution (Sharpe, drawdown, turnover).
+            </p>
+            <a class="mt-2 inline-block font-medium text-accent underline decoration-rule hover:decoration-accent" href="https://github.com/Fisjo/momentum-strategy-backtest" rel="noopener">GitHub repository</a>
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="experience">
+        <h2 id="experience" class="border-b border-rule pb-2 font-serif text-3xl font-medium">Experience</h2>
+        <div class="mt-8 space-y-10">
+          <article>
+            <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+              <h3 class="text-xl font-semibold">Intern, Tax &amp; Quantitative Services · EY</h3>
+              <p class="text-muted">Jul 2025 – Oct 2025</p>
+            </div>
+            <ul class="mt-2 max-w-[68ch] list-disc space-y-2 pl-5 marker:text-rule">
+              <li>Contributed to 15+ R&amp;D&amp;i projects across 5+ clients, each worth over €250,000, drafting the technical documentation used as justification before the Spanish tax authority.</li>
+              <li>Cost-attribution and eligibility analysis on multi-year R&amp;D activities, turning engineering deliverables into quantitative evidence.</li>
+            </ul>
+          </article>
+          <article>
+            <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+              <h3 class="text-xl font-semibold">Private tutor, mathematics, physics and English exams</h3>
+              <p class="text-muted">Sep 2022 – Present</p>
+            </div>
+            <ul class="mt-2 max-w-[68ch] list-disc space-y-2 pl-5 marker:text-rule">
+              <li>Tutored 10+ secondary and high school students in mathematics, physics and Cambridge English preparation.</li>
+              <li>Built study plans around each student’s learning gaps, consistently reaching target scores.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="path">
+        <h2 id="path" class="border-b border-rule pb-2 font-serif text-3xl font-medium">Timeline</h2>
+        <div id="timeline"></div>
+      </section>
+
+      <section aria-labelledby="education">
+        <h2 id="education" class="border-b border-rule pb-2 font-serif text-3xl font-medium">Education</h2>
+        <dl class="mt-6 grid grid-cols-[7.5rem_1fr] gap-x-4 gap-y-3">
+          <dt class="text-muted">2026 – 2027</dt><dd><strong class="font-semibold">MSc. in Artificial Intelligence, Data and Cloud</strong>, EDEM Escuela de Empresarios</dd>
+          <dt class="text-muted">2022 – 2026</dt><dd><strong class="font-semibold">BSc. in Computer Engineering</strong>, Universitat Politècnica de València</dd>
+          <dt class="text-muted">2020 – 2022</dt><dd><strong class="font-semibold">Spanish High School Diploma (Sciences)</strong>, Colegio Gran Asociación. GPA 9.1 / 10</dd>
+          <dt class="text-muted">2018 – 2020</dt><dd><strong class="font-semibold">American High School Diploma</strong>, Academica International Studies. GPA 3.4</dd>
+        </dl>
+      </section>
+
+      <section aria-labelledby="skills">
+        <h2 id="skills" class="border-b border-rule pb-2 font-serif text-3xl font-medium">Skills</h2>
+        <dl class="mt-6 grid grid-cols-[7.5rem_1fr] gap-x-4 gap-y-3">
+          <dt class="text-muted">Programming</dt><dd>Python, SQL, JavaScript, HTML/CSS, Java</dd>
+          <dt class="text-muted">Quant and ML</dt><dd>Pandas, NumPy, XGBoost, scikit-learn, SHAP, Optuna, SciPy</dd>
+          <dt class="text-muted">Data and tooling</dt><dd>Parquet, Jupyter, Git, Excel</dd>
+          <dt class="text-muted">Languages</dt><dd>Spanish (native), English (Cambridge CAE), French (DELF B1)</dd>
+        </dl>
+      </section>
+
+      <section aria-labelledby="extra">
+        <h2 id="extra" class="border-b border-rule pb-2 font-serif text-3xl font-medium">Beyond the code</h2>
+        <ul class="mt-6 max-w-[68ch] list-disc space-y-2 pl-5 marker:text-rule">
+          <li><strong class="font-semibold">Software Group, UPV Investment Club</strong> (2025 – present): algorithmic trading strategies, portfolio risk models and quantitative finance competitions.</li>
+          <li><strong class="font-semibold">Elite athlete, Valencia Basket</strong> (4 years): 3 Spanish championships, 2× Valencian Community champion.</li>
+          <li><strong class="font-semibold">UPV Basketball Team</strong>: Valencian regional champions, Spanish National University Championship.</li>
+        </ul>
+      </section>
+
+      <footer class="border-t border-rule pt-6 text-sm text-muted">Same content as the <a class="underline" href="cv.pdf">PDF</a>.</footer>
+    </main>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+</html>

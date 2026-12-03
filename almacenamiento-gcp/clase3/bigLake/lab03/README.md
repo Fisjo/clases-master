@@ -14,7 +14,7 @@ Usa tu proyecto de los Labs 01 y 02, en **EU**, y la misma copia del repositorio
 | `lab03_proveedor_b` | NDJSON del bucket restringido del Lab 02, leído mediante la conexión `terra_taronja_restringida`. |
 | `lab03_productos`, `lab03_correspondencias` y `lab03_entregas` | CSV del catálogo interno, las correspondencias y el histórico de entregas del bucket del Lab 01. |
 
-Abre PowerShell en `bigLake/lab03/terraform` dentro de `SQL`, donde está `main.tf`. Si el prompt ya termina en `lab03\terraform>`, ejecuta estos comandos ahí mismo.
+Abre PowerShell en `almacenamiento-gcp/clase3/bigLake/lab03/terraform`, donde está `main.tf`. Si el prompt ya termina en `lab03\terraform>`, ejecuta estos comandos ahí mismo.
 
 ```powershell
 terraform init
@@ -160,7 +160,7 @@ Terraform retirará las seis tablas externas `lab03_...` y los archivos de orige
 
 Vuelve a la terminal que usaste para desplegar el Lab 03. Ejecuta un comando de borrado cada vez y espera a que termine antes de continuar. Cada `terraform destroy` muestra qué quiere borrar. Comprueba tu proyecto, la lista de recursos del lab indicado y escribe `yes` cuando estés conforme.
 
-1. **Lab 03**. Abre PowerShell en `bigLake/lab03/terraform` dentro de `SQL`. Borra primero las seis tablas que leen archivos y usan recursos de los otros dos labs. Su plan también lee las salidas de esos estados.
+1. **Lab 03**. Abre PowerShell en `almacenamiento-gcp/clase3/bigLake/lab03/terraform`. Borra primero las seis tablas que leen archivos y usan recursos de los otros dos labs. Su plan también lee las salidas de esos estados.
 
    ```powershell
    terraform destroy
@@ -195,10 +195,10 @@ Vuelve a la terminal que usaste para desplegar el Lab 03. Ejecuta un comando de 
 3. **Lab 01**. Desde la carpeta de Terraform del Lab 02, cambia a la del Lab 01.
 
    ```powershell
-   cd ../../terraform
+   cd ../../lab01/terraform
    ```
 
-   Una vez en `bigLake/terraform`, borra el dataset, los seis objetos del bucket original y el propio bucket.
+   Una vez en `bigLake/lab01/terraform`, borra el dataset, los seis objetos del bucket original y el propio bucket.
 
    ```powershell
    terraform destroy

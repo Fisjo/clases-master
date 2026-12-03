@@ -65,8 +65,6 @@ Ejecuta [06_comprobaciones.sql](06_comprobaciones.sql) al terminar. Los tres res
 - Los cuatro totales coinciden con la tabla del paso 3.
 - El producto 4 tiene **una unidad** disponible. Déjala para el ejercicio del Lab 3 y conserva la instancia y la base de datos. El borrado de la instancia está previsto para el Lab 4.
 
-Después de resolver la práctica, puedes consultar la [solución del modelo](solucion/01_solucion.sql) y las [ocho consultas resueltas](solucion/04_solucion.sql).
-
 ## Reinicio opcional
 
 Reinicia solo si quieres repetir el Lab 2 desde cero y puedes perder todos los datos de sus cinco tablas. Comprueba en Studio que estás en tu proyecto, en la instancia `terra-taronja-lab1` y en la base `terra_taronja`. Si ya empezaste el Lab 3, el reinicio también eliminaría los cambios que hayas hecho en esas tablas.

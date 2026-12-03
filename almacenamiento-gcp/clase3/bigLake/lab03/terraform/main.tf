@@ -1,7 +1,7 @@
 data "terraform_remote_state" "lab01" {
   backend = "local"
   config = {
-    path = "${path.module}/../../terraform/terraform.tfstate"
+    path = "${path.module}/../../lab01/terraform/terraform.tfstate"
   }
 }
 
