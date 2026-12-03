@@ -86,6 +86,6 @@ Para comprobar los totales de la carga y ensayar una comparación adicional de c
 
 ## Limpieza
 
-Si vas a hacer el [ejercicio final](../ejercicio_final/README.md), conserva `terra_taronja_raw` hasta que lo completes. Puedes eliminar `terra_taronja_analitica` en cuanto termines la comparación del Lab 2.
+Si vas a hacer el ejercicio final, conserva `terra_taronja_raw` hasta que lo completes. Puedes eliminar `terra_taronja_analitica` en cuanto termines la comparación del Lab 2.
 
 Para eliminar un dataset, abre **Explorer → Datasets** en tu proyecto y selecciona `terra_taronja_raw` o `terra_taronja_analitica`. Pulsa **Delete**, escribe `delete` en el diálogo y confirma con **Delete**. Comprueba que el dataset desaparece de **Explorer**. [Eliminar un dataset](https://docs.cloud.google.com/bigquery/docs/managing-datasets)

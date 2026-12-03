@@ -43,10 +43,10 @@ gcloud services enable sqladmin.googleapis.com --project=PROJECT_ID
 
 ## 3. Configura Terraform
 
-Abre una terminal en la carpeta `SQL`, donde están `cloudSQL`, `bigQuery` y `bigLake`. Entra en el directorio del lab.
+Abre una terminal en la raíz del repositorio y entra en el directorio del lab.
 
 ```sh
-cd cloudSQL/lab01
+cd almacenamiento-gcp/clase1/lab01
 ```
 
 En Cloud Shell, macOS o Linux, ejecuta `cp terraform.tfvars.example terraform.tfvars`. En PowerShell, ejecuta `Copy-Item terraform.tfvars.example terraform.tfvars`.

@@ -46,5 +46,5 @@ resource "google_storage_bucket_object" "source" {
 
   bucket = google_storage_bucket.terra_taronja.name
   name   = "clase03/${each.value}"
-  source = "${path.module}/../datos/${each.value}"
+  source = "${path.module}/../../datos/${each.value}"
 }

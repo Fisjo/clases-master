@@ -23,10 +23,10 @@ Terraform crea el dataset `terra_taronja_biglake` y un bucket privado en **EU**.
    gcloud auth application-default login
    ```
 
-2. Abre PowerShell en la carpeta `SQL`, que contiene `bigLake`, y entra en [`bigLake/terraform`](../terraform/). Copia el archivo de ejemplo con el siguiente comando. Abre `terraform.tfvars` y pon tu **Project ID** en `project_id`.
+2. Abre PowerShell en la raíz del repositorio y entra en [`terraform/`](./terraform/) de este lab. Copia el archivo de ejemplo con el siguiente comando. Abre `terraform.tfvars` y pon tu **Project ID** en `project_id`.
 
    ```powershell
-   cd bigLake/terraform
+   cd almacenamiento-gcp/clase3/bigLake/lab01/terraform
    Copy-Item terraform.tfvars.example terraform.tfvars
    ```
 

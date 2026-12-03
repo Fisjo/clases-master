@@ -14,7 +14,7 @@ import pyarrow.parquet as pq
 
 
 HERE = Path(__file__).resolve().parent
-SOURCE_CATALOG = HERE.parent / "bigQuery" / "lab01" / "datos" / "products.csv"
+SOURCE_CATALOG = HERE.parents[1] / "clase2" / "lab01" / "datos" / "products.csv"
 DEFAULT_SEED = 27182
 SNAPSHOT_DATE = date(2026, 4, 30)
 FIRST_DELIVERY_ORDER = date(2026, 1, 5)
