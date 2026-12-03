@@ -14,7 +14,7 @@ Tres laboratorios seguidos sobre la tienda ficticia **Terra Taronja**, todos con
 gcloud auth login
 gcloud auth application-default login
 
-cd almacenamiento-gcp/lab1
+cd almacenamiento-gcp/clase1/lab1
 cp terraform.tfvars.example terraform.tfvars    # pon tu project_id
 terraform init && terraform plan -out=lab1.tfplan && terraform apply lab1.tfplan
 ```
