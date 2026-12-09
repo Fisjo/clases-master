@@ -45,7 +45,7 @@ Terraform 1.5 o posterior, Node.js (para compilar Tailwind), la CLI `gcloud` y a
 
 ```bash
 gcloud auth application-default login      # una sola vez
-cd almacenamiento-nosql/lab2
+cd almacenamiento-nosql/clase1/lab2
 ./run.sh                 # npm install + build + terraform apply (pide yes)
 ./run.sh destroy         # al terminar: borra el bucket
 ```
@@ -54,7 +54,7 @@ Otro proyecto: `./run.sh otro-project-id`. Otro nombre de bucket: `terraform app
 
 ## Lanzamiento paso a paso
 
-Desde `almacenamiento-nosql/lab2`:
+Desde `almacenamiento-nosql/clase1/lab2`:
 
 **1. Autenticación** (Terraform usa estas credenciales):
 
