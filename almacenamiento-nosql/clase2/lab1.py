@@ -8,7 +8,7 @@ Pipeline que se ve en este script:
                                               (4. métricas) producto escalar, coseno, euclídea
 
 Requisitos: pip install google-genai numpy  y  gcloud auth application-default login
-Ejecución:  python3 similitudes.py
+Ejecución:  python3 lab1.py
 """
 from itertools import combinations
 
