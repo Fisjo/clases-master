@@ -1,6 +1,6 @@
 # Repositorio de clases de Máster de IA, Data & Cloud @ EDEM Escuela de Empresarios
 
-Este repositorio reúne los ejercicios y apuntes de las clases del máster: Python, Git y GitHub Actions, Docker, Terraform, vibecoding con agentes de IA, almacenamiento en Google Cloud (Cloud SQL, BigQuery, BigLake), almacenamiento NoSQL (Bigtable) y webs estáticas en Cloud Storage, SQL con PostgreSQL, APIs con FastAPI y Data Science con NumPy, pandas y visualización, además de un reto final que integra SQL, Python y Docker. No se trata de un proyecto de producción, sino de un espacio para practicar y documentar cada clase (casi todas tienen su propio `README.md`).
+Este repositorio reúne los ejercicios y apuntes de las clases del máster: Python, Git y GitHub Actions, Docker, Terraform, vibecoding con agentes de IA, almacenamiento en Google Cloud (Cloud SQL, BigQuery, BigLake), almacenamiento NoSQL (Bigtable), webs estáticas en Cloud Storage y embeddings en Vertex AI, SQL con PostgreSQL, APIs con FastAPI y Data Science con NumPy, pandas y visualización, además de un reto final que integra SQL, Python y Docker. No se trata de un proyecto de producción, sino de un espacio para practicar y documentar cada clase (casi todas tienen su propio `README.md`).
 
 ## Estructura del repositorio
 
@@ -92,8 +92,10 @@ Este repositorio reúne los ejercicios y apuntes de las clases del máster: Pyth
   - [`clase3`](almacenamiento-gcp/clase3/README.md): **BigLake**. `lab01` tabla externa sobre un CSV, `lab02` tabla BigLake con conexión y permisos delegados, `lab03` comparación de tres proveedores (CSV, NDJSON, Parquet) y limpieza completa. Cada lab con Terraform tiene su propia carpeta `terraform/`.
 
 - [`almacenamiento-nosql/`](almacenamiento-nosql/README.md): clases de almacenamiento NoSQL y web en Google Cloud, con Terraform y credenciales de GCP (generan coste mientras existan, salvo el lab 2, casi gratuito).
-  - [`lab1`](almacenamiento-nosql/lab1/README.md): **Bigtable**. Carga un año de cotizaciones de 15 instrumentos (Mag7, europeas, ETFs, cripto y un futuro) descargadas con `yfinance` y las consulta con Python según el diseño de la clave de fila. La instancia cuesta por hora.
-  - [`lab2`](almacenamiento-nosql/lab2/README.md): **Cloud Storage**. Web estática del CV (HTML + **Tailwind CSS** compilado, con foto, gráficas interactivas en JavaScript y el CV en PDF) publicada en un bucket con Terraform.
+  - [`clase1`](almacenamiento-nosql/clase1/README.md):
+    - [`lab1`](almacenamiento-nosql/clase1/lab1/README.md): **Bigtable**. Carga un año de cotizaciones de 15 instrumentos (Mag7, europeas, ETFs, cripto y un futuro) descargadas con `yfinance` y las consulta con Python según el diseño de la clave de fila. La instancia cuesta por hora.
+    - [`lab2`](almacenamiento-nosql/clase1/lab2/README.md): **Cloud Storage**. Web estática del CV (HTML + **Tailwind CSS** compilado, con foto, gráficas interactivas en JavaScript y el CV en PDF) publicada en un bucket con Terraform.
+  - [`clase2`](almacenamiento-nosql/clase2/README.md): embeddings en **Vertex AI** (en curso). Por ahora, `models.py` comprueba el acceso a `gemini-embedding-001` y `gemini-embedding-2` con el SDK `google-genai`.
 
 - `vibe-coding/`: curso de vibecoding de David Ortega (EDEM), con el resumen en [`vibe-coding/README.md`](vibe-coding/README.md): cómo construir software con un agente de programación (Claude Code u OpenCode). Incluye el `CLAUDE.md` con las reglas de trabajo del curso y `ejercicio-calculadora/`, una calculadora de hipoteca (sistema francés) en `index.html` con la lógica en `calc.js` y sus tests en `calc.test.js`. Se trabajan: las cuatro piezas de un buen encargo, contexto del proyecto (`CLAUDE.md` / `AGENTS.md`), modo plan, pasos pequeños con git, verificación, claves en `.env`, seguridad y publicación.
 
@@ -159,7 +161,7 @@ Este proyecto busca practicar:
 - contenedores con Docker: imágenes, Dockerfile, volúmenes y Docker Compose
 - infraestructura como código con Terraform: providers, variables de distintos tipos, `tfvars`, dependencias, plan/apply, estado remoto en Google Cloud Storage y gestión de GitHub y Google Cloud como código
 - Cloud SQL en Google Cloud: desplegar PostgreSQL con Terraform, modelar tablas, y practicar transacciones y concurrencia
-- almacenamiento NoSQL en Google Cloud: diseño de la clave de fila en Bigtable, lecturas por prefijo y límites frente a SQL, y publicación de una web estática (HTML y Tailwind CSS) en Cloud Storage con Terraform
+- almacenamiento NoSQL en Google Cloud: diseño de la clave de fila en Bigtable, lecturas por prefijo y límites frente a SQL, publicación de una web estática (HTML y Tailwind CSS) en Cloud Storage con Terraform y acceso a modelos de embeddings en Vertex AI
 - desarrollo con agentes de programación (vibecoding): planificar, trabajar en pasos pequeños, verificar con tests y revisar la seguridad
 - conexión de una aplicación Python a PostgreSQL
 - SQL en PostgreSQL: tablas, consultas, agregados, relaciones con claves foráneas, `JOIN` y subconsultas
@@ -182,7 +184,7 @@ Necesitas tener instalado:
 - Para `apis/`: FastAPI y sus dependencias (`pip install "fastapi[standard]" bcrypt PyJWT httpx python-dotenv PyMySQL cryptography`) y, para `06b-mysql-database`, Docker
 - Para `terraform/`: [Terraform](https://developer.hashicorp.com/terraform/install) un token de GitHub (`GITHUB_TOKEN`) para `clase1` y credenciales de Google Cloud para `clase2/google` y `clase3`
 - Para `almacenamiento-gcp/`: Terraform, la CLI `gcloud` y un proyecto de GCP con facturación (Cloud SQL Admin API en la clase 1, con Cloud Shell y `psql` en el lab 3; BigQuery y Cloud Storage en las clases 2 y 3; Python 3.10+ para generar datos, y `pyarrow` para validar los de la clase 3)
-- Para `almacenamiento-nosql/`: Terraform, la CLI `gcloud` y acceso al proyecto de GCP; Python 3.10+ para el lab 1 (Bigtable, `yfinance`) y Node.js para compilar Tailwind en el lab 2
+- Para `almacenamiento-nosql/`: Terraform, la CLI `gcloud` y acceso al proyecto de GCP; Python 3.10+ para el lab 1 de la clase 1 (Bigtable, `yfinance`) y la clase 2 (`google-genai`), y Node.js para compilar Tailwind en el lab 2
 - Para `vibe-coding/ejercicio-calculadora`: Node.js (para ejecutar los tests con `node --test`)
 - Un cliente de PostgreSQL para las clases de SQL: pgAdmin (de [clase-docker3](docker/clase-docker3/README.md)) o la extensión PostgreSQL de VS Code
 
@@ -336,4 +338,4 @@ La carpeta `git/` no es un proyecto funcional complejo ni un producto final. Fue
 
 ## Estado del proyecto
 
-Proyecto de aprendizaje en curso: se va ampliando con cada clase del máster (Python, Git y GitHub Actions, Docker, Terraform, vibecoding, almacenamiento en Google Cloud (Cloud SQL, BigQuery, BigLake), almacenamiento NoSQL (Bigtable y Cloud Storage), SQL (junto con el reto final de SQL), APIs con FastAPI y Data Science con NumPy, pandas y visualización con Matplotlib y Seaborn).
+Proyecto de aprendizaje en curso: se va ampliando con cada clase del máster (Python, Git y GitHub Actions, Docker, Terraform, vibecoding, almacenamiento en Google Cloud (Cloud SQL, BigQuery, BigLake), almacenamiento NoSQL (Bigtable, Cloud Storage y embeddings en Vertex AI), SQL (junto con el reto final de SQL), APIs con FastAPI y Data Science con NumPy, pandas y visualización con Matplotlib y Seaborn).

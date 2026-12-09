@@ -1,6 +1,6 @@
-# Almacenamiento NoSQL y web en Google Cloud
+# Clase 1: Bigtable y web estática en Cloud Storage
 
-Dos labs que usan servicios de Google Cloud fuera del modelo relacional, ambos desplegados con Terraform. Cada lab tiene su `README.md` con el paso a paso, un `run.sh` que lo ejecuta entero y un `destroy` para limpiar.
+Primera clase: dos labs que usan servicios de Google Cloud fuera del modelo relacional, ambos desplegados con Terraform. Cada lab tiene su `README.md` con el paso a paso, un `run.sh` que lo ejecuta entero y un `destroy` para limpiar.
 
 | Lab | Servicio | Contenido | Coste |
 |---|---|---|---|
@@ -21,7 +21,7 @@ gcloud auth application-default login
 ## Ejecución
 
 ```bash
-cd almacenamiento-nosql/lab1    # o lab2
+cd almacenamiento-nosql/clase1/lab1    # o lab2
 ./run.sh                        # despliega (pide yes) y ejecuta el lab
 ./run.sh destroy                # limpia
 ```

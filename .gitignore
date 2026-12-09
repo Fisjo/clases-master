@@ -23,5 +23,5 @@ almacenamiento-gcp/clase2/salida/
 *.tfvars
 cleanup_override.tf
 
-# Node (almacenamiento-nosql/lab2: build de Tailwind)
+# Node (almacenamiento-nosql/clase1/lab2: build de Tailwind)
 node_modules/

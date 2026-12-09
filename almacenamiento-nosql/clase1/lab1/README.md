@@ -26,7 +26,7 @@ Terraform 1.5 o posterior, la CLI `gcloud`, Python 3.10 o posterior y acceso al 
 Con la autenticación hecha (`gcloud auth application-default login`):
 
 ```bash
-cd almacenamiento-nosql/lab1
+cd almacenamiento-nosql/clase1/lab1
 ./run.sh            # terraform apply (pide yes) + carga + consultas
 ./run.sh destroy    # al terminar: borra la instancia
 ```
@@ -38,7 +38,7 @@ cd almacenamiento-nosql/lab1
 Todo desde la carpeta del lab:
 
 ```bash
-cd almacenamiento-nosql/lab1
+cd almacenamiento-nosql/clase1/lab1
 ```
 
 **1. Autenticación** (una sola vez; Terraform y Python usan estas credenciales):
@@ -62,7 +62,7 @@ Comprueba en la [consola de Bigtable](https://console.cloud.google.com/bigtable/
 **3. Preparar Python** con el `.venv` de la raíz del repositorio:
 
 ```bash
-source ../../.venv/bin/activate      # si no existe: python3 -m venv ../../.venv
+source ../../../.venv/bin/activate      # si no existe: python3 -m venv ../../../.venv
 pip install -r requirements.txt
 ```
 

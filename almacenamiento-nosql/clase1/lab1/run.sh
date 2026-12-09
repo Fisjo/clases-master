@@ -8,7 +8,7 @@ cd "$(dirname "$0")"
 ACCION=apply
 [ "${1:-}" = destroy ] && { ACCION=destroy; shift; }
 PROJECT="${1:-edem-108}"
-VENV="../../.venv"   # entorno único del repositorio
+VENV="../../../.venv"   # entorno único del repositorio
 
 gcloud auth application-default print-access-token >/dev/null 2>&1 \
   || { echo "Falta autenticación: gcloud auth application-default login"; exit 1; }
